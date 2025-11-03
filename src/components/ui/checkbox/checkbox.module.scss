@@ -1,0 +1,48 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__input {
+    min-width: 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 2px solid #8F6CBC;
+    background-color: #FFFFFF;
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    &:checked {
+        
+      background-color: #733cbc;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-50deg);
+        width: 13px;
+        height: 6px; 
+        border-left: 2px solid #FFFFFF;
+        border-bottom: 2px solid #FFFFFF;
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  &__text {
+    font-family: 'Space Mono', monospace;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 160%;
+    font-weight: 700;
+    color: #242527;
+    letter-spacing: 0%;
+  }
+}

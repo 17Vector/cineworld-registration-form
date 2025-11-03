@@ -1,0 +1,12 @@
+.formRow {
+  width: 100%;
+  max-width: 989px;
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  > * {
+    flex: 1;
+    min-width: 0;
+  }
+}

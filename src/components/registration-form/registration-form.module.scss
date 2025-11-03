@@ -1,0 +1,38 @@
+.registration-form {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 989px;
+  height: 734px;
+
+  &__header {
+    width: 378px;
+    max-width: 512px;
+    height: 32px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: 0%;
+
+    color: #440A8F;
+    font-family: 'Space Mono', monospace;
+  }
+
+  &__checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 989px;
+  }
+
+  &__button-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+}

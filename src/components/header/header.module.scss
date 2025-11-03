@@ -1,0 +1,80 @@
+:root {
+  --divider-color: #440A8F;
+  --divider-height: 1.2px;
+  --divider-width: 1381px;
+}
+
+.header {
+
+  &__container {
+    width: 1189px;
+    height: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin: 0 auto;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    width: 193px;
+    height: 32px;
+    gap: 6px;
+  }
+
+  &__logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  &__title {
+    width: 155px;
+    height: 32px;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 32px;
+    color: #440A8F;
+    letter-spacing: 0%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Mono', monospace;
+  }
+
+  &__themeSwitcher {
+    display: flex;
+    align-items: center;
+    width: 172px;
+    height: 29px;
+    gap: 9px;
+  }
+
+  &__themeToggle {
+    width: 24px;
+    height: 24px;
+    background-color: #440A8F;
+    border-radius: 50%;
+  }
+
+  &__themeLabel {
+    font-size: 18px;
+    font-weight: 700;
+    color: #440A8F;
+    font-family: 'Space Mono', monospace;
+    line-height: 160%;
+    letter-spacing: 0%;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__divider {
+    height: var(--divider-height);
+    background-color: var(--divider-color);
+    width: var(--divider-width);
+    margin: 0 auto;
+    border: 1px;
+  }
+}
