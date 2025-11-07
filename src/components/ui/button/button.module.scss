@@ -11,7 +11,7 @@
   border: none;
   box-sizing: border-box;
 
-  color: #ffffff;
+  color: var(--color-button-text);
   cursor: pointer;
 
   font-family: 'Space Mono', monospace;
@@ -22,29 +22,21 @@
   text-transform: uppercase;
   vertical-align: middle;
 
-  transition: background-color 0.35s ease, border 0.35s ease;
-
-  &_default {
-    background-color: #440A8F;
-
-    &:focus {
-      outline: none;
-      border: 2px solid #440A8F;
-    }
-
-    &:hover:not(:disabled) {
-      background-color: #8F6CBC;
-    }
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+  background-color: var(--color-primary);
+    
+  &:focus {
+    outline: none;
+    border: 2px solid var(--color-primary);
   }
 
-  &_disabled {
-    background-color: #242527;
+  &:hover:not(:disabled) {
+    background-color: #8F6CBC;
+  }
+
+  &--disabled {
+    background-color: var(--color-button-disabled);
     opacity: 0.5;
     cursor: default;
-
-    &:hover {
-      background-color: #242527;
-      cursor: default;
-    }
   }
 }

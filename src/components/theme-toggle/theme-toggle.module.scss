@@ -1,0 +1,29 @@
+.theme-toggle {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle__rect {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.theme-toggle__ellipse {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  transition: left 0.35s ease;
+  z-index: 2;
+}
+
+.theme-toggle__ellipse--dark {
+  left: 27px;
+}

@@ -4,50 +4,71 @@
   width: 100%;
   max-width: 485.5px;
   gap: 5px;
+  position: relative;
+}
 
-  &__label {
-    font-family: 'Space Mono', monospace;
-    font-size: 16px;
-    line-height: 160%;
-    font-weight: 700;
-    letter-spacing: 0%;
-    font-style: normal;
-    color: #242527;
+.date-picker__label {
+  font-family: 'Space Mono', monospace;
+  font-size: 16px;
+  line-height: 160%;
+  font-weight: 700;
+  letter-spacing: 0%;
+  font-style: normal;
+  color: var(--color-text);
+}
+
+.date-picker__field {
+  width: 100%;
+  height: 50px;
+  border-radius: 10px;
+  border: 2px solid var(--color-border);
+  
+  padding: 6px 20px;
+  
+  background-color: var(--color-background);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+
+  outline: none;
+  box-sizing: border-box;
+
+  font-family: 'Space Mono', monospace;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 160%;
+  letter-spacing: 0%;
+  color: var(--color-text);
+
+  &::placeholder {
+    color: var(--color-placeholder);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
   }
 
-  &__field {
-    width: 486.5px;
-    height: 50px;
-    border-radius: 10px;
-    border: 2px solid #8F6CBC;
-    justify-content: space-between;
-    padding: 6px 20px;
-    
-    background-color: white;
+  &:hover {
+    background-color: var(--color-background);
+    border-color: var(--color-primary);
+  }
 
-    outline: none;
-    box-sizing: border-box;
+  &:focus {
+    border-color: var(--color-primary);
+  }
+}
 
-    font-family: 'Space Mono', monospace;
-    font-size: 16px;
-    font-weight: 400;
-    font-style: normal;
-    line-height: 160%;
-    letter-spacing: 0%;
-    color: #8F6CBC;
+@media (max-width: 768px) {
+  .date-picker {
+    width: 100%;
+    max-width: 568px;
+  }
+}
 
-    &::placeholder {
-      color: #8F6CBC;
-      font-family: inherit;
-      font-size: inherit;
-      font-weight: inherit;
-      font-style: inherit;
-      line-height: inherit;
-      letter-spacing: inherit;
-    }
-
-    &:focus {
-      border-color: #440A8F;
-    }
+@media (max-width: 360px) {
+  .date-picker {
+    width: 100%;
+    max-width: 320px;
   }
 }

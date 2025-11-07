@@ -1,5 +1,5 @@
 :root {
-  --divider-color: #440A8F;
+  --divider-color: var(--color-primary);
   --divider-height: 1.2px;
   --divider-width: 1381px;
 }
@@ -7,20 +7,19 @@
 .header {
 
   &__container {
-    width: 1189px;
-    height: 24px;
+    width: 100%;
+    max-width: 1189px;
+    height: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 0;
+    padding: 12px 0;
     margin: 0 auto;
   }
 
   &__brand {
     display: flex;
     align-items: center;
-    width: 193px;
-    height: 32px;
     gap: 6px;
   }
 
@@ -28,41 +27,34 @@
     width: 32px;
     height: 32px;
     object-fit: contain;
+    background-image: var(--logo-theme-color);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
   }
 
   &__title {
-    width: 155px;
-    height: 32px;
     font-size: 28px;
     font-style: normal;
     font-weight: 700;
     line-height: 32px;
-    color: #440A8F;
+    color: var(--color-title);
     letter-spacing: 0%;
     margin: 0;
     padding: 0;
     font-family: 'Space Mono', monospace;
   }
 
-  &__themeSwitcher {
+  &__toggle-theme {
     display: flex;
     align-items: center;
-    width: 172px;
-    height: 29px;
-    gap: 9px;
+    gap: 10px;
   }
 
-  &__themeToggle {
-    width: 24px;
-    height: 24px;
-    background-color: #440A8F;
-    border-radius: 50%;
-  }
-
-  &__themeLabel {
+  &__toggle-label {
     font-size: 18px;
     font-weight: 700;
-    color: #440A8F;
+    color: var(--color-title);
     font-family: 'Space Mono', monospace;
     line-height: 160%;
     letter-spacing: 0%;
@@ -73,8 +65,30 @@
   &__divider {
     height: var(--divider-height);
     background-color: var(--divider-color);
-    width: var(--divider-width);
+    max-width: var(--divider-width);
+    width: 100%;
     margin: 0 auto;
     border: 1px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+     &__container {
+      max-width: 668px;
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .header {
+     &__container {
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 320px;
+      width: 100%;
+      gap: 10px;
+    }
   }
 }

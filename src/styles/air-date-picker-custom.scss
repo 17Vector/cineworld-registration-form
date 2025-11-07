@@ -7,35 +7,39 @@
   line-height: 160%;
   letter-spacing: 0%;
   
-  --adp-width: 400px;
-  height: 385px;
-  border: 1px solid #440A8F;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-primary);
   border-radius: 10px;
   padding: 12px;
   gap: 12px;
 
-  --adp-background-color: #ffffff;
-  --adp-border-color: #440A8F;
-  --adp-color: #440A8F;
-  --adp-accent-color: #8F6CBC;
-  --adp-color-current-date: var(--adp-accent-color);
+  --adp-background-color: var(--datepicker-background-color);
+  --adp-border-color: var(--datepicker-border-color);
+  --adp-color: var(--datepicker-color);
+  --adp-accent-color: var(--datepicker-accent-color);
+  --adp-color-current-date: var(--datepicker-accent-color);
 
-  --adp-cell-background-color-selected: #440A8F;
-  --adp-cell-background-color-selected-hover: #3a097b;
+  --adp-background-color-selected-other-month: var(--datepicker-background-color-selected-other-month);
+  --adp-background-color-selected-other-month-focused: var(--datepicker-background-color-selected-other-month-focused);
+  --adp-cell-background-color-selected: var(--datepicker-cell-background-color-selected);
+  --adp-cell-background-color-selected-hover: var(--datepicker-cell-background-color-selected-hover);
 
 
-  --adp-color-other-month: #8F6CBC;
-  --adp-color-other-month-hover: #94a3b8;
+  --adp-color-other-month: var(--datepicker-color-other-month);
+  --adp-color-other-month-hover: var(--datepicker-color-other-month-hover);
 
   --adp-day-cell-height: 54px;
   --adp-day-cell-width: 56px;
   --adp-cell-border-radius: 6px;
 
-  --adp-nav-arrow-color: #440A8F;
-  --adp-nav-color-secondary: #440A8F;
+  --adp-nav-arrow-color: var(--datepicker-nav-arrow-color);
+  --adp-nav-color-secondary: var(--datepicker-nav-color-secondary);
 
-  --adp-day-name-color: #440A8F;
-  --adp-day-name-color-hover: #8F6CBC;
+  --adp-day-name-color: var(--datepicker-day-name-color);
+  --adp-day-name-color-hover: var(--datepicker-day-name-color-hover);
 
   position: fixed !important;
   top: 50% !important;
@@ -53,6 +57,13 @@
   pointer-events: auto;
 }
 
+.air-datepicker-body--day-names {
+  max-width: 416px;
+  justify-content: space-between;
+  margin: auto;
+  gap: 4px;
+}
+
 .air-datepicker-body--day-name {
   font-size: 16px;
   font-weight: 400;
@@ -60,46 +71,62 @@
 
 .air-datepicker-cell {
   width: 100%;
-  max-width: 400px;
-  color: var(--adp-color);
-  background: white;
+  max-width: 416px;
+  color: var(--datepicker-color);
+  background: var(--datepicker-background-color);
+}
+
+.air-datepicker-body--cells.-days- {
+  gap: 4px;
+  justify-content: center;
+}
+
+.air-datepicker-body--cells.-months- {
+  gap: 4px;
+  justify-content: center;
+}
+
+.air-datepicker-body--cells.-years- {
+  gap: 4px;
+  justify-content: center;
 }
 
 
 .air-datepicker-cell.-current- {
   background: var(--adp-accent-color);
-  color: white;
+  color: var(--datepicker-text-color);
 }
 
 .air-datepicker-cell.-current-:hover {
   opacity: 0.85;
-  color: white;
+  color: var(--datepicker-text-color);
 }
 
 .air-datepicker-cell.-selected- {
-  background: var(--adp-cell-background-color-selected);
-  color: white;
+  background: var(--datepicker-cell-background-color-selected);
+  color: var(--datepicker-text-color);
 }
 
 .air-datepicker-cell.-day-.-other-month-:hover {
-  color: white;
+  color: var(--datepicker-text-color);
 }
 
 .air-datepicker-cell:hover:not(.-selected-, .-current-) {
-  background-color: #8F6CBC;
-  color: white;
+  background-color: var(--datepicker-day-name-color-hover);
+  color: var(--datepicker-text-color);
 }
 
 .air-datepicker-cell.-other-month- {
-  color: var(--adp-color-other-month);
+  color: var(--datepicker-color-other-month);
 }
 
 .air-datepicker--navigation {
-  color: #242527;
-  font-weight: 600;
+  color: var(--color-text);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  width: 400px;
+  justify-content: space-between;
+  max-width: 416px;
 }
 
 .air-datepicker--nav {
@@ -111,28 +138,28 @@
 }
 
 .air-datepicker-nav--title i {
-  width: 89px;
-  height: 26px;
-  color: #242527;
+  max-width: 89px;
+  max-height: 26px;
+  color: var(--color-text);
   font-style: normal;
-  margin-left: 4px;
-  margin-right: auto;
+  justify-content: space-between;
+  margin-left: 11px;
   order: 1;
 }
 
 .air-datepicker-nav--action path {
-  stroke: #242527 !important;
+  stroke: var(--color-text) !important;
 }
 
 .air-datepicker-nav--action {
     margin: 0;
 
     &:first-child {
-      margin-left: 100px;
+      margin-left: 130px;
       order: 2;
     }
     &:last-child {
-      margin-right: 8px;
+      margin-right: 0px;
       margin-left: 0px;
       order: 3;
     }
@@ -146,7 +173,7 @@
   transition: background 0.2s ease;
 
   &:hover {
-    background: rgba(36, 37, 39, 0.05);
+    background: rgba(var(--color-text), 0.05);
   }
 
   svg {
@@ -158,7 +185,7 @@
     display: block;
     width: 14px;
     height: 12px;
-    background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2214%22%20height%3D%2212%22%20viewBox%3D%220%200%2014%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5.79954%2011.8414C6.02448%2012.0557%206.38053%2012.047%206.5948%2011.8221C6.80906%2011.5971%206.80041%2011.2411%206.57546%2011.0268L1.8869%206.56083L12.9375%206.56083C13.2482%206.56083%2013.5%206.30899%2013.5%205.99833C13.5%205.68767%2013.2482%205.43583%2012.9375%205.43583L1.88683%205.43583L6.57546%200.9698C6.8004%200.755535%206.80906%200.399485%206.5948%200.17454C6.38053%20-0.0504054%206.02448%20-0.0590628%205.79954%200.155203L0.235339%205.45523C0.108644%205.57591%200.0336799%205.72984%200.010447%205.88987C0.00359201%205.92497%20-3.24347e-09%205.96123%200%205.99833C3.24982e-09%206.0355%200.00360561%206.07184%200.0104871%206.10699C0.0337665%206.26692%200.108717%206.42075%200.235339%206.54136L5.79954%2011.8414Z%22%20fill%3D%22%23242527%22%2F%3E%3C%2Fsvg%3E");
+    background-image: var(--datepicker-nav-arrow-color);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
@@ -166,7 +193,7 @@
   }
 
   &:hover::before {
-    background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2214%22%20height%3D%2212%22%20viewBox%3D%220%200%2014%2012%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5.79954%2011.8414C6.02448%2012.0557%206.38053%2012.047%206.5948%2011.8221C6.80906%2011.5971%206.80041%2011.2411%206.57546%2011.0268L1.8869%206.56083L12.9375%206.56083C13.2482%206.56083%2013.5%206.30899%2013.5%205.99833C13.5%205.68767%2013.2482%205.43583%2012.9375%205.43583L1.88683%205.43583L6.57546%200.9698C6.8004%200.755535%206.80906%200.399485%206.5948%200.17454C6.38053%20-0.0504054%206.02448%20-0.0590628%205.79954%200.155203L0.235339%205.45523C0.108644%205.57591%200.0336799%205.72984%200.010447%205.88987C0.00359201%205.92497%20-3.24347e-09%205.96123%200%205.99833C3.24982e-09%206.0355%200.00360561%206.07184%200.0104871%206.10699C0.0337665%206.26692%200.108717%206.42075%200.235339%206.54136L5.79954%2011.8414Z%22%20fill%3D%22%23242527%22%2F%3E%3C%2Fsvg%3E");
+    background-image: url('../assets/images/arrow.svg');
   }
 }
 
@@ -174,20 +201,72 @@
   transform: scaleX(-1);
 }
 
-.datePickerOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+@media (max-width: 480px) {
+  .air-datepicker {
+    max-width: 330px;
+    --adp-day-cell-height: 40px;
+    --adp-day-cell-width: 42px;
+  }
+
+  .air-datepicker--navigation {
+    max-width: 330px;
+  }
+
+  .air-datepicker-nav--title i {
+    max-width: 75px;
+  }
+
+  .air-datepicker-nav--action {
+    max-width: 44px;
+    max-height: 44px;  
+    
+
+    &:first-child {
+      margin-left: 50px;
+      order: 2;
+    }
+    &:last-child {
+      margin-right: 4px;
+      margin-left: 0px;
+      order: 3;
+    }
+  }
 }
 
-.datePickerOverlay--visible {
-  opacity: 1;
-  pointer-events: auto;
+@media (max-width: 360px) {
+  .air-datepicker {
+    --adp-font-size: 14px;
+    max-width: 266px;
+    --adp-day-cell-height: 37px;
+    --adp-day-cell-width: 37px;
+  }
+
+  .air-datepicker-body--day-names,
+  .air-datepicker-body--cells.-days- {
+    justify-content: center;
+  }
+
+  .air-datepicker--navigation {
+    max-width: 269px;
+  }
+
+  .air-datepicker-nav--title i {
+    max-width: 32px;
+  }
+
+  .air-datepicker-nav--action {
+    max-width: 37px;
+    max-height: 37px; 
+    
+
+    &:first-child {
+      margin-left: 20px;
+      order: 2;
+    }
+    &:last-child {
+      margin-right: 0px;
+      margin-left: 0px;
+      order: 3;
+    }
+  }
 }

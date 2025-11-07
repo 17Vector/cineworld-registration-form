@@ -1,4 +1,4 @@
-import React, {useEffect, useRef } from 'react';
+import {useEffect, useRef } from 'react';
 import AirDatepicker from 'air-datepicker';
 import localeEn from 'air-datepicker/locale/en';
 import 'air-datepicker/air-datepicker.css';
@@ -38,7 +38,7 @@ const unlockScroll = () => {
 
   useEffect(() => {
     const overlay = document.createElement('div');
-    overlay.className = 'datePickerOverlay';
+    overlay.className = 'date-picker-overlay';
     document.body.appendChild(overlay);
     overlayRef.current = overlay;
 
@@ -54,17 +54,24 @@ const unlockScroll = () => {
 
         setTimeout(() => {
           $datepicker.classList.add('air-datepicker--visible');
-          overlay.classList.add('datePickerOverlay--visible');
+          overlay.classList.add('date-picker-overlay--visible');
           lockScroll();
         }, 10);
       },
 
       onHide({ $datepicker }) {
-        overlay.classList.remove('datePickerOverlay--visible');
+        overlay.classList.remove('date-picker-overlay--visible');
         unlockScroll();
       },
 
       onSelect: (dp) => {
+        const formattedDate = dp.formattedDate;
+        if (inputRef.current) {
+          inputRef.current.value = formattedDate;
+        }
+        console.log('Selected date (formatted):', formattedDate);
+        console.log('Selected date (raw):', dp.date);
+
         if (typeof onChange === 'function') {
           onChange({ target: { name, value: dp.date } });
         }
@@ -98,7 +105,7 @@ const unlockScroll = () => {
         id={name}
         type="text"
         name={name}
-        value={value || ''}
+        value={value}
         onChange={() => {}}
         className={styles['date-picker__field']}
         ref={inputRef}

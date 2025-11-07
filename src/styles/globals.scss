@@ -1,7 +1,102 @@
 :root {
-  --color-background: #ECF6FE;
+  --color-text: #242527;
+  --color-button-text: #FFFFFF;
+  --color-button-disabled: #242527;
+  --color-title: #440A8F;
+  --color-placeholder: #8F6CBC;
+  --color-checkbox: #FFFFFF;
+  --color-checkbox-border: #8F6CBC;
+  --color-primary: #440A8F;
+  --color-background-light: #ECF6FE;
+  --color-background: #FFFFFF;
+  --color-border: #8F6CBC;
+  --color-error: #E7472D;
+  --color-select-hover: 143, 108, 188;
+
+  --datepicker-background-color: #ffffff;
+  --datepicker-text-color: #ffffff;
+  --datepicker-border-color: #440A8F;
+  --datepicker-color: #440A8F;
+  --datepicker-accent-color: #8F6CBC;
+  --datepicker-color-current-date: var(--datepicker-accent-color);
+  --datepicker-background-color-selected-other-month: rgb(143, 108, 188, 0.5);
+  --datepicker-background-color-selected-other-month-focused: rgb(143, 108, 188, 0.85);
+  --datepicker-cell-background-color-selected: #440A8F;
+  --datepicker-cell-background-color-selected-hover: #3a097b;
+  --datepicker-color-other-month: #8F6CBC;
+  --datepicker-color-other-month-hover: #94a3b8;
+  --datepicker-nav-arrow-color: url('../assets/images/arrow-light-theme.svg');;
+  --datepicker-nav-color-secondary: #440A8F;
+  --datepicker-day-name-color: #440A8F;
+  --datepicker-day-name-color-hover: #8F6CBC;
+  --datepicker-navigation-text-color: #242527;
+  --datepicker-overlay-color: #242527;
+
+  --logo-theme-color: url('../assets/images/logo-light-theme.svg');
+  --cross-theme-color: url('../assets/images/cross-light-theme.svg');
+  --arrow-select-theme-color: url('../assets/images/arrow-select-light-theme.svg');
+}
+
+[data-theme="dark"] {
+  --color-text: #BD9BE9;
+  --color-button-text: #000000;
+  --color-button-disabled: #BD9BE9;
+  --color-title: #AA70F5;
+  --color-placeholder: #ECF6FE;
+  --color-checkbox: #000000;
+  --color-checkbox-border: #ECF6FE;
+  --color-primary: #AA70F5;
+  --color-background-light: #081D2F;
+  --color-background: #000000;
+  --color-border: #ECF6FE;
+  --color-error: #E7472D;
+  --color-select-hover: 236, 246, 254;
+
+  --datepicker-background-color: #000000;
+  --datepicker-text-color: #000000;
+  --datepicker-border-color: #AA70F5;
+  --datepicker-color: #AA70F5;
+  --datepicker-accent-color: #ECF6FE;
+  --datepicker-color-current-date: var(--datepicker-accent-color);
+  --datepicker-background-color-selected-other-month: rgb(236, 246, 254, 0.5);
+  --datepicker-background-color-selected-other-month-focused: rgb(236, 246, 254, 0.85);
+  --datepicker-cell-background-color-selected: #AA70F5;
+  --datepicker-cell-background-color-selected-hover: #9a60e5;
+  --datepicker-color-other-month: #ECF6FE;
+  --datepicker-color-other-month-hover: #cbd6e1;
+  --datepicker-nav-arrow-color: url('../assets/images/arrow-dark-theme.svg');
+  --datepicker-nav-color-secondary: #AA70F5;
+  --datepicker-day-name-color: #ECF6FE;
+  --datepicker-day-name-color-hover: #ECF6FE;
+  --datepicker-navigation-text-color: #BD9BE9;
+  --datepicker-overlay-color: #BD9BE9;
+
+  --logo-theme-color: url('../assets/images/logo-dart-theme.svg');
+  --cross-theme-color: url('../assets/images/cross-dark-theme.svg');
+  --arrow-select-theme-color: url('../assets/images/arrow-select-dark-theme.svg');
 }
 
 body {
-  background: var(--color-background);
+  background-color: var(--color-background-light);
+  color: var(--color-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 120px auto;
+}
+
+.date-picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--datepicker-overlay-color);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.date-picker-overlay--visible {
+  opacity: 0.5;
+  pointer-events: auto;
 }
