@@ -1,16 +1,91 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# CineWorld Registration Form
 
-Currently, two official plugins are available:
+CineWorld - это онлайн-платформа, которая объединяет большой каталог фильмов и сериалов разных жанров и направлений.
+Форма регистрации создана в рамках Студенческого Диджитал Многоборья Югры (СДМ-2025)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Превью интерфейса](./public/screenshot.jpg)
 
-## React Compiler
+---
+## 📌 Возможности
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Адаптивная дизайн для мобильных устройств, планшетов и desktop-устройств
+- Переключение светлой и тёмной темы с сохранением в `localStorage`
+- Кастомные компоненты формы:
+- Поля ввода и чекбоксы с валидацией
+- Выпадающий список выбора предпочитаемого жанра
+- Модульный календарь на основе библиотеки `air-datepicker`
+- Экран успешной регистрации после отправки формы
+---
+## 🛠️ Технологический стек
 
-## Expanding the ESLint configuration
+-  **React** — библиотека для построения пользовательского интерфейса
+-  **Vite** — современный сборщик и dev-сервер
+-  **SCSS** — препроцессор CSS с поддержкой вложенных правил и переменных
+-  **air-datepicker** — календарь с поддержкой кастомизации
+-  **CSS Modules** — изоляция стилей на уровне компонентов
+---
+## 🧰 Перед началом работы
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Убедитесь, что на вашем компьютере установлены следующие инструменты:
+
+| Инструмент | Назначение | Ссылка для установки |
+|------------|------------|----------------------|
+| **Node.js** (v18+) | Среда выполнения JavaScript, необходимая для запуска сборки и dev-сервера | [Скачать Node.js](https://nodejs.org/ru) |
+| **npm** | Менеджер пакетов (входит в состав Node.js) | Устанавливается автоматически с Node.js |
+| **Yarn** (опционально) | Альтернативный менеджер пакетов с повышенной стабильностью и скоростью | [Скачать Yarn](https://yarnpkg.com) |
+
+После установки проверьте версии в терминале:
+
+```bash
+node  -v
+npm  -v
+# или, если используете Yarn:
+yarn  -v
+```
+---
+## 🚀 Запуск проекта
+
+Следуйте этим шагам, чтобы запустить проект на своём компьютере:
+1. Откройте Visual Studio Code или любой другой редактор кода и создайте папку для проекта.
+2. Клонируйте репозиторий через терминал
+```bash
+git clone https://github.com/17Vector/cineworld-registration-form.git
+cd cineworld-registration-form
+```
+3. Установите зависимости
+```bash
+npm install
+```
+4. Запустите локальный сервер разработки
+```bash
+npm run dev
+```
+По умолчанию Vite создаст локальный сервер с портом 5173
+> ⚠️ Если порт 5173 занят, Vite предложит альтернативный — следуйте указаниям в консоли.
+5. Откройте проект через терминал или браузер
+Через терминал:
+```bash
+o + Enter
+```
+> Для вызова помощи по сочетаниям клавиш используйте h + Enter
+Через браузер:
+В адресной строке введите http://localhost:5173
+
+---
+## 📁 Структура компонентов
+
+Каждый UI-элемент (кнопка, поле ввода, селект и др.) реализован как независимый компонент:
+- Расположен в отдельной папке внутри `src/components/`
+- Содержит два файла:
+  - `*.jsx` — логика и разметка компонента
+  - `*.module.scss` — стили, изолированные через CSS Modules
+Данный метод обеспечивает удобство сопровождения и возможность переиспользования кода при дальнейшей разработке
+
+---
+## ℹ️ Примечания
+- Проект создан в учебных цели в рамках выполнения задания Студенческого Диджитал Многоборья Югры (СДМ 2025).
+- Если при запуске возникли ошибки:
+    - Убедитесь, что все зависимости установлены (`node_modules` существует)
+    - Попробуйте удалить папку `node_modules` и `package-lock.json` и повторно выполнить `npm install`
+    - Проверьте версию Node.js — рекомендуется LTS-версия (18+)
